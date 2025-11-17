@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentalEase | Admin Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --info: #4895ef;
+            --warning: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --sidebar-width: 250px;
+        }
+
+        body {
+            background: #f5f7fb;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            width: var(--sidebar-width);
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar a {
+            color: rgba(255,255,255,0.85);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: rgba(255,255,255,0.1);
+            border-left: 4px solid var(--success);
+            color: #fff;
+        }
+
+        .sidebar i {
+            margin-right: 12px;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 25px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        /* Stats Card */
+        .stats-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--primary);
+        }
+
+        .stats-card .stats-icon {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .page-content { display: block; }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="text-center mb-4">
+        <h3><i class="fa fa-home"></i> RentalEase</h3>
+    </div>
+
+    <a href="#"><i class="fa fa-tachometer-alt"></i> Dashboard</a>
+    <a href="#" class="active"><i class="fa fa-users"></i> Manage Users</a>
+    <a href="#"><i class="fa fa-building"></i> Manage Properties</a>
+    <a href="#"><i class="fa fa-chart-bar"></i> Reports & Analytics</a>
+    <a href="#"><i class="fa fa-envelope"></i> Email Notifications</a>
+    <a href="#"><i class="fa fa-cog"></i> Settings</a>
+
+    <div class="mt-5 px-3">
+        <hr>
+        <div class="d-flex align-items-center">
+            <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff"
+                 class="rounded-circle me-2" width="40">
+            <div>
+                <strong>Admin User</strong><br>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div>
+            <h2>Admin Dashboard</h2>
+            <p class="text-muted">Welcome to RentalEase Admin Panel</p>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            <div class="position-relative">
+                <input type="text" class="form-control" placeholder="Search...">
+            </div>
+            <div class="fs-4 position-relative">
+                <i class="far fa-bell"></i>
+                <span class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-circle">5</span>
+            </div>
+
+            <div class="dropdown">
+                <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">
+                    <i class="fa fa-user-circle"></i> Admin
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#"><i class="fa fa-user me-2"></i> Profile</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa fa-cog me-2"></i> Settings</a></li>
+                    <li><hr></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa fa-sign-out-alt me-2"></i> Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER STATS -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-icon"><i class="fa fa-users"></i></div>
+                <h3>156</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stats-card" style="border-left-color: var(--success);">
+                <div class="stats-icon" style="color: var(--success);"><i class="fa fa-user-check"></i></div>
+                <h3>128</h3>
+                <p>Active Users</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stats-card" style="border-left-color: var(--warning);">
+                <div class="stats-icon" style="color: var(--warning);"><i class="fa fa-user-clock"></i></div>
+                <h3>18</h3>
+                <p>Pending Users</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stats-card" style="border-left-color: #6c757d;">
+                <div class="stats-icon" style="color:#6c757d;"><i class="fa fa-user-slash"></i></div>
+                <h3>10</h3>
+                <p>Suspended Users</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- USERS TABLE -->
+    <div class="card">
+        <div class="card-header"><strong><i class="fa fa-users me-2"></i>All Users</strong></div>
+        <div class="card-body">
+
+            <button class="btn btn-primary mb-3"><i class="fa fa-plus me-2"></i>Add New User</button>
+
+            <table class="table table-hover">
+                <thead class="table-light">
+                <tr>
+                    <th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Join Date</th><th>Status</th><th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>#001</td>
+                    <td>John Doe</td>
+                    <td>john@example.com</td>
+                    <td>Tenant</td>
+                    <td>2023-05-15</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary"><i class="fa fa-edit"></i></button>
+                        <button class="btn btn-sm btn-outline-danger"><i class="fa fa-trash"></i></button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>#002</td>
+                    <td>Sarah Smith</td>
+                    <td>sarah@example.com</td>
+                    <td>Owner</td>
+                    <td>2023-04-22</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary"><i class="fa fa-edit"></i></button>
+                        <button class="btn btn-sm btn-outline-danger"><i class="fa fa-trash"></i></button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>#003</td>
+                    <td>Mike Johnson</td>
+                    <td>mike@example.com</td>
+                    <td>Tenant</td>
+                    <td>2023-06-10</td>
+                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary"><i class="fa fa-edit"></i></button>
+                        <button class="btn btn-sm btn-outline-danger"><i class="fa fa-trash"></i></button>
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+        </div>
+        <!-- Pagination -->
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center mt-4">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+</div>
+
+<!-- Bootstrap Script -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/tenantLayout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Tenant Profile</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/
+          font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+          rel="stylesheet">
+</head>
+<body class="bg-light">
+<div layout:fragment="tenantContent">
+    <div class="card shadow-sm p-4" style="max-width:600px;">
+        <div class="d-flex align-items-center mb-3">
+            <img src="https://via.placeholder.com/80" class="rounded-circle me-3">
+            <div>
+                <h5>John Doe</h5>
+                <small class="text-muted">Tenant ID: T-1024</small>
+            </div>
+        </div>
+        <hr>
+        <p><strong>Email:</strong> john.doe@example.com</p>
+        <p><strong>Phone:</strong> +1234567890</p>
+        <p><strong>Address:</strong> Apt. 3B, Downtown Lofts</p>
+        <button class="btn btn-primary"><i class="bi bi-pencil-square me-2"></i>Edit Profile
+        </button>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

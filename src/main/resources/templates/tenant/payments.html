@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/tenantLayout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Payments</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/
+          font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+          rel="stylesheet">
+</head>
+<body class="bg-light">
+<div layout:fragment="tenantContent">
+    <!-- Upcoming Payment -->
+    <div class="card border-primary border-2 mb-4 shadow-sm">
+        <div class="card-body">
+            <h6 class="text-muted mb-1">Upcoming Payment</h6>
+            <h3 class="text-primary fw-bold">€850.00</h3>
+            <small class="text-muted">Due in 7 days: 10 Nov 2025</small>
+        </div>
+    </div>
+
+    <!-- Payment History -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h6 class="fw-semibold mb-3">Payment History</h6>
+            <table class="table align-middle table-hover">
+                <thead class="table-light">
+                <tr>
+                    <th>Date Paid</th>
+                    <th>Period</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Oct 25</td>
+                    <td>€850.00</td>
+                    <td>€850.00</td>
+                    <td><span class="badge bg-success">Paid</span></td>
+                    <td><a href="#" class="btn btn-outline-primary btn-sm">Download Invoice</a></td>
+                </tr>
+                <tr>
+                    <td>Sep 25</td>
+                    <td>€850.00</td>
+                    <td>€850.00</td>
+                    <td><span class="badge bg-success">Paid</span></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Aug 25</td>
+                    <td>€850.00</td>
+                    <td>€850.00</td>
+                    <td><span class="badge bg-danger">Failed</span></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nov 25</td>
+                    <td>€850.00</td>
+                    <td>€850.00</td>
+                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                    <td></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

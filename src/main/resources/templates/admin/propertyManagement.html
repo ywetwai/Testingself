@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentalEase | Manage Properties</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --info: #4895ef;
+            --warning: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --sidebar-width: 250px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            overflow-x: hidden;
+        }
+
+        /* Common Dashboard Styles */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            color: white;
+            z-index: 100;
+            transition: all 0.3s ease;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 20px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h3 {
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-bottom: 0;
+        }
+
+        .sidebar-header h3 i {
+            margin-right: 10px;
+            color: #4cc9f0;
+        }
+
+        .sidebar-menu {
+            padding: 15px 0;
+            height: calc(100% - 130px);
+            overflow-y: auto;
+        }
+
+        .sidebar-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu li a:hover,
+        .sidebar-menu li a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left: 3px solid #4cc9f0;
+        }
+
+        .sidebar-menu li a i {
+            margin-right: 10px;
+            font-size: 18px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .user-details h6 {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .user-details small {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .page-title h1 {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .page-title p {
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+            margin-right: 15px;
+        }
+
+        .search-box input {
+            padding: 10px 15px 10px 40px;
+            border-radius: 50px;
+            border: 1px solid #e0e0e0;
+            width: 250px;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+
+        .notification-bell {
+            position: relative;
+            margin-right: 20px;
+            font-size: 20px;
+            color: #6c757d;
+            cursor: pointer;
+        }
+
+        .notification-bell .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--warning);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Stats Cards */
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stats-card.occupied {
+            border-left-color: var(--success);
+        }
+
+        .stats-card.maintenance {
+            border-left-color: var(--warning);
+        }
+
+        .stats-card.vacant {
+            border-left-color: #6c757d;
+        }
+
+        .stats-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .stats-icon.primary {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+
+        .stats-icon.success {
+            background-color: rgba(76, 201, 240, 0.1);
+            color: var(--success);
+        }
+
+        .stats-icon.warning {
+            background-color: rgba(247, 37, 133, 0.1);
+            color: var(--warning);
+        }
+
+        .stats-icon.secondary {
+            background-color: rgba(108, 117, 125, 0.1);
+            color: #6c757d;
+        }
+
+        .stats-content h3 {
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-size: 1.8rem;
+        }
+
+        .stats-content p {
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid #eaeaea;
+            padding: 15px 20px;
+            border-radius: 10px 10px 0 0 !important;
+        }
+
+        .card-header h5 {
+            font-weight: 600;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-header h5 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .table th {
+            border-top: none;
+            font-weight: 600;
+            color: #495057;
+            background-color: #f8f9fa;
+        }
+
+        .badge-occupied {
+            background-color: var(--success);
+        }
+
+        .badge-vacant {
+            background-color: #6c757d;
+        }
+
+        .badge-maintenance {
+            background-color: var(--warning);
+        }
+
+        .badge-pending {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        .badge-approved {
+            background-color: var(--success);
+        }
+
+        .badge-rejected {
+            background-color: #dc3545;
+        }
+
+        /* Action buttons */
+        .action-btn {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        /* Property Images */
+        .property-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                text-align: center;
+            }
+
+            .sidebar-header h3 span,
+            .sidebar-menu li a span,
+            .user-details {
+                display: none;
+            }
+
+            .sidebar-menu li a {
+                justify-content: center;
+                padding: 15px 10px;
+            }
+
+            .sidebar-menu li a i {
+                margin-right: 0;
+                font-size: 20px;
+            }
+
+            .main-content {
+                margin-left: 70px;
+            }
+
+            .search-box input {
+                width: 180px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .sidebar {
+                width: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-actions {
+                margin-top: 15px;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .search-box {
+                flex-grow: 1;
+                margin-right: 10px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-home"></i> <span>RentalEase</span></h3>
+            </div>
+
+            <div class="sidebar-menu">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                    <li><a href="usermanagement.html"><i class="fas fa-users"></i> <span>Manage Users</span></a></li>
+                    <li><a href="propertymanagement.html" class="active"><i class="fas fa-building"></i> <span>Manage Properties</span></a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> <span>Reports & Analytics</span></a></li>
+                    <li><a href="email.html"><i class="fas fa-envelope"></i> <span>Email Notifications</span></a></li>
+                    <li><a href="settings.html"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff" alt="Admin User">
+                    <div class="user-details">
+                        <h6>Admin User</h6>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <div class="page-title">
+                    <h1>Manage Properties</h1>
+                    <p>Manage all properties in the RentalEase system</p>
+                </div>
+
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search properties...">
+                    </div>
+
+                    <div class="notification-bell">
+                        <i class="far fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+
+                    <div class="dropdown">
+                        <button class="btn btn-light dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle me-1"></i> Admin
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i> Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logout-btn"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property Management Content -->
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-icon primary">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="stats-content">
+                            <h3>84</h3>
+                            <p>Total Properties</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="stats-card occupied">
+                        <div class="stats-icon success">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="stats-content">
+                            <h3>56</h3>
+                            <p>Occupied</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="stats-card maintenance">
+                        <div class="stats-icon warning">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="stats-content">
+                            <h3>12</h3>
+                            <p>Under Maintenance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="stats-card vacant">
+                        <div class="stats-icon secondary">
+                            <i class="fas fa-door-open"></i>
+                        </div>
+                        <div class="stats-content">
+                            <h3>16</h3>
+                            <p>Vacant</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property Actions -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Property Management</h5>
+                                <div>
+                                    <button class="btn btn-primary"><i class="fas fa-plus me-2"></i> Add New Property</button>
+                                    <button class="btn btn-outline-secondary"><i class="fas fa-filter me-2"></i> Filter Properties</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Properties Table -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-building"></i> All Properties</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Property ID</th>
+                                            <th>Image</th>
+                                            <th>Name</th>
+                                            <th>Type</th>
+                                            <th>Location</th>
+                                            <th>Owner</th>
+                                            <th>Rent</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>#P001</td>
+                                            <td><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YXBhcnRtZW50fGVufDB8fDB8fHww&auto=format&fit=crop&w=100&q=60" class="property-img" alt="Sunrise Apartments"></td>
+                                            <td>Sunrise Apartments</td>
+                                            <td>Apartment</td>
+                                            <td>New York</td>
+                                            <td>Sarah Smith</td>
+                                            <td>$1,200</td>
+                                            <td><span class="badge badge-occupied">Occupied</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary action-btn"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-outline-info action-btn"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-outline-danger action-btn"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#P002</td>
+                                            <td><img src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8dmlsbGF8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=100&q=60" class="property-img" alt="Garden Villas"></td>
+                                            <td>Garden Villas</td>
+                                            <td>Villa</td>
+                                            <td>Los Angeles</td>
+                                            <td>Robert Wilson</td>
+                                            <td>$2,500</td>
+                                            <td><span class="badge badge-vacant">Vacant</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary action-btn"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-outline-info action-btn"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-outline-danger action-btn"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#P003</td>
+                                            <td><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29uZG98ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=100&q=60" class="property-img" alt="City Heights"></td>
+                                            <td>City Heights</td>
+                                            <td>Condo</td>
+                                            <td>Chicago</td>
+                                            <td>Emily Brown</td>
+                                            <td>$1,800</td>
+                                            <td><span class="badge badge-occupied">Occupied</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary action-btn"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-outline-info action-btn"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-outline-danger action-btn"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#P004</td>
+                                            <td><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YXBhcnRtZW50fGVufDB8fDB8fHww&auto=format&fit=crop&w=100&q=60" class="property-img" alt="Lakeview Residences"></td>
+                                            <td>Lakeview Residences</td>
+                                            <td>Apartment</td>
+                                            <td>Seattle</td>
+                                            <td>Michael Davis</td>
+                                            <td>$1,500</td>
+                                            <td><span class="badge badge-maintenance">Maintenance</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary action-btn"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-outline-info action-btn"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-outline-danger action-btn"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#P005</td>
+                                            <td><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Y2FiaW58ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=100&q=60" class="property-img" alt="Mountain Retreat"></td>
+                                            <td>Mountain Retreat</td>
+                                            <td>Cabin</td>
+                                            <td>Denver</td>
+                                            <td>Jennifer Lee</td>
+                                            <td>$900</td>
+                                            <td><span class="badge badge-vacant">Vacant</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary action-btn"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-outline-info action-btn"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-outline-danger action-btn"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Pagination -->
+                            <nav aria-label="Page navigation">
+                                <ul class="pagination justify-content-center mt-4">
+                                    <li class="page-item disabled">
+                                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                                    </li>
+                                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="#">Next</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property Categories -->
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-chart-pie"></i> Property Types</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span>Apartments</span>
+                                <div>
+                                    <span class="badge bg-primary">42</span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span>Villas</span>
+                                <div>
+                                    <span class="badge bg-success">18</span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span>Condos</span>
+                                <div>
+                                    <span class="badge bg-info">12</span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>Others</span>
+                                <div>
+                                    <span class="badge bg-secondary">12</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-map-marker-alt"></i> Top Locations</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span>New York</span>
+                                <div>
+                                    <span class="badge bg-primary">24</span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span>Los Angeles</span>
+                                <div>
+                                    <span class="badge bg-success">18</span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span>Chicago</span>
+                                <div>
+                                    <span class="badge bg-info">12</span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>Others</span>
+                                <div>
+                                    <span class="badge bg-secondary">30</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

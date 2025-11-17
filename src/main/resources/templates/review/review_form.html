@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="my" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review Form & List</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+
+    <style>
+        body { background-color: #f7f7f7; }
+
+        .rating-stars-container {
+            font-size: 1.6em;
+            color: #ddd;
+            cursor: pointer;
+            display: inline-block;
+            white-space: nowrap;
+            user-select: none;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating-stars-container i {
+            padding: 0 2px;
+            transition: color 0.2s;
+        }
+
+        .rating-stars-container i.bi-star-fill,
+        .rating-stars-container i.bi-star-half {
+            color: #ffc107;
+        }
+
+        .review-card-display {
+            font-size: 1.1em;
+            display: inline-block;
+        }
+        .review-card-display i.rating-star-icon {
+            color: #ffc107;
+            font-size: 1em;
+            padding: 0 1px;
+        }
+        .review-card-display i.bi-star {
+            color: #ddd;
+        }
+
+        .review-item {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div th:fragment="review-ui" class="container py-4">
+
+    <div class="card p-4 border-0 shadow-sm" style="background-color: #ffffff;">
+        <h4 class="mb-3">Write a Review</h4>
+
+        <form th:action="@{/review/submit}" method="post" id="reviewForm">
+            <h5 class="mb-3">Share Your Experience</h5>
+
+            <div class="rating-input-js">
+                <input type="hidden" name="rating" id="ratingValue" value="0" required>
+
+                <div id="ratingStars" class="rating-stars-container" data-rating="0">
+                    <i class="bi bi-star" data-value="1"></i>
+                    <i class="bi bi-star" data-value="2"></i>
+                    <i class="bi bi-star" data-value="3"></i>
+                    <i class="bi bi-star" data-value="4"></i>
+                    <i class="bi bi-star" data-value="5"></i>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <textarea class="form-control" id="reviewComment" name="comment" rows="3" placeholder="Your comments..." required></textarea>
+            </div>
+
+            <input type="hidden" name="propertyId" th:value="${property != null ? property.id : 0}">
+            <input type="hidden" name="tenantId" th:value="${currentUser != null ? currentUser.id : 0}">
+
+            <button type="submit" class="btn btn-success submit-review-btn">Submit Review</button>
+        </form>
+    </div>
+
+    <h4 class="mb-3 mt-5">Tenant Reviews (<span th:text="${pastReviews != null ? pastReviews.size() : 0}">0</span>)</h4>
+
+    <div class="review-list-container mb-5">
+        <div class="review-item" th:each="review : ${pastReviews}">
+            <h6 class="fw-bold mb-1">
+                Tenant Name: <span th:text="${review.tenant.username}">Aung Kyaw</span>
+            </h6>
+
+            <div class="review-card-display mb-1">
+                <th:block th:with="ratingVal=${review.rating}">
+                    <th:block th:each="i : ${#numbers.sequence(1, 5)}">
+                        <i th:class="${i <= ratingVal} ? 'bi bi-star-fill' : (${i - 0.5 <= ratingVal} and ${ratingVal - (i-1) < 1} ? 'bi bi-star-half' : 'bi bi-star')"
+                           class="rating-star-icon"></i>
+                    </th:block>
+                </th:block>
+            </div>
+
+            <p class="small mb-0" th:text="${review.comment}">Nice place</p>
+        </div>
+
+        <div class="col-12 text-center text-muted py-4" th:if="${pastReviews == null or pastReviews.isEmpty()}">
+            No reviews yet for this property.
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const starsContainer = document.getElementById('ratingStars');
+        const hiddenInput = document.getElementById('ratingValue');
+        const stars = starsContainer.querySelectorAll('i');
+        let currentRating = 0;
+
+        function updateStars(rating) {
+            stars.forEach((star, index) => {
+                const starValue = index + 1;
+
+                star.className = 'bi bi-star';
+
+                if (starValue <= rating) {
+                    star.className = 'bi bi-star-fill';
+                } else if (starValue - 0.5 <= rating) {
+                    star.className = 'bi bi-star-half';
+                }
+            });
+        }
+
+        // 1. Mouse Move
+        starsContainer.addEventListener('mousemove', function(e) {
+            const rect = starsContainer.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const totalWidth = rect.width;
+
+            let calculatedRating = (x / totalWidth) * 5;
+
+            let snappedRating = Math.round(calculatedRating * 2) / 2;
+
+            if (snappedRating < 0.5) snappedRating = 0;
+
+            updateStars(snappedRating);
+
+            starsContainer.dataset.rating = snappedRating;
+        });
+
+        starsContainer.addEventListener('mouseleave', function() {
+            updateStars(currentRating);
+        });
+
+        starsContainer.addEventListener('mouseover', function() {
+            let tempRating = parseFloat(starsContainer.dataset.rating);
+
+            if (tempRating == currentRating) {
+                currentRating = 0;
+            } else {
+                currentRating = tempRating;
+            }
+
+            hiddenInput.value = currentRating;
+            updateStars(currentRating);
+        });
+
+        updateStars(0);
+    });
+</script>
+</body>
+</html>

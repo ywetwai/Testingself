@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+</head>
+<body>
+<div layout:fragment="content">
+<div class="container mt-5">
+    <div class="card p-4 shadow rounded-4" style="width: 400px; margin:auto;">
+
+        <h3 class="text-center mb-3">User Profile</h3>
+
+        <img th:src="@{'/upload/userImages/' + ${user.userImage}}" th:alt="${user.name} + ' image'"
+             class="img-thumbnail rounded-circle mb-3"
+             style="width:150px;height:150px;margin:auto;display:block">
+
+        <h5>Name: <span th:text="${user.name}"></span></h5>
+        <h5>Email: <span th:text="${user.email}"></span></h5>
+
+        <a th:href="@{/login}" class="btn btn-primary mt-3 w-100">Go to Login</a>
+
+    </div>
+</div>
+</div>
+</body>
+</html>
